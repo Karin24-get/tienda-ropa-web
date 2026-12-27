@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { useCart } from '../context/cartStore';
 import { BRAND_NAME } from '../data/mockCatalog';
 
 export interface HeaderProps {
-  cartCount: number;
+  cartCount?: number;
   onSelectGenero: (genero: 'Dama' | 'Caballero' | '') => void;
   activeGenero: string;
 }
@@ -12,8 +13,11 @@ export function Header({
   onSelectGenero,
   activeGenero,
 }: HeaderProps) {
+  const { totalItems, openCart } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
+
+  const displayedCartCount = cartCount ?? totalItems;
 
   const handleSelectGenero = (genero: 'Dama' | 'Caballero' | '') => {
     onSelectGenero(genero);
@@ -195,7 +199,8 @@ export function Header({
 
             <button
               type="button"
-              aria-label={`Carrito de compras, ${cartCount} ${cartCount === 1 ? 'artículo' : 'artículos'}`}
+              onClick={openCart}
+              aria-label={`Carrito de compras, ${displayedCartCount} ${displayedCartCount === 1 ? 'artículo' : 'artículos'}`}
               className="relative p-2 text-[#1F1E1C] hover:text-[#4B584A] transition-colors cursor-pointer"
             >
               <svg
@@ -215,12 +220,12 @@ export function Header({
               <span
                 className={[
                   'absolute top-0.5 right-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-medium leading-none transition-colors',
-                  cartCount > 0
+                  displayedCartCount > 0
                     ? 'bg-[#4B584A] text-[#FAF8F5]'
                     : 'bg-[#E6E1D9] text-[#1F1E1C]',
                 ].join(' ')}
               >
-                {cartCount > 99 ? '99+' : cartCount}
+                {displayedCartCount > 99 ? '99+' : displayedCartCount}
               </span>
             </button>
           </div>

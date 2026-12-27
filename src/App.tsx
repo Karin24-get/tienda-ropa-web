@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
+import { CartDrawer } from './components/CartDrawer';
 import { EditorialCategories } from './components/EditorialCategories';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { ProductDetailModal } from './components/ProductDetailModal';
 import { ProductGrid } from './components/ProductGrid';
 import {
   BRAND_NAME,
@@ -9,13 +11,14 @@ import {
   categorias,
   productos,
 } from './data/mockCatalog';
+import type { Producto } from './types/catalog';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 function App() {
   const [selectedCategoriaId, setSelectedCategoriaId] = useState<number | null>(null);
   const [activeGenero, setActiveGenero] = useState<'Dama' | 'Caballero' | ''>('');
-  const [cartCount, setCartCount] = useState(0);
+  const [selectedProduct, setSelectedProduct] = useState<Producto | null>(null);
 
   const categoriaById = useMemo(
     () => new Map(categorias.map((categoria) => [categoria.idCategoria, categoria])),
@@ -114,10 +117,14 @@ function App() {
 
   const hasActiveFilter = selectedCategoriaId !== null || activeGenero !== '';
 
+  const selectedProductCategory =
+    selectedProduct !== null
+      ? (categoriaById.get(selectedProduct.idCategoria)?.nombre ?? 'Colección')
+      : '';
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1F1E1C]">
       <Header
-        cartCount={cartCount}
         onSelectGenero={handleSelectGenero}
         activeGenero={activeGenero}
       />
@@ -138,9 +145,17 @@ function App() {
           activeLabel={activeLabel}
           hasActiveFilter={hasActiveFilter}
           onResetFilter={() => handleSelectCategoria(null)}
-          onAddToCart={() => setCartCount((prev) => prev + 1)}
+          onSelectProduct={setSelectedProduct}
         />
       </main>
+
+      <ProductDetailModal
+        producto={selectedProduct}
+        categoriaNombre={selectedProductCategory}
+        onClose={() => setSelectedProduct(null)}
+      />
+
+      <CartDrawer />
 
       <footer
         id="contacto"

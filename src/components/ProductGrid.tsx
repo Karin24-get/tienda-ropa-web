@@ -6,7 +6,7 @@ export interface ProductGridProps {
   activeLabel: string;
   hasActiveFilter: boolean;
   onResetFilter: () => void;
-  onAddToCart: (producto: Producto) => void;
+  onSelectProduct: (producto: Producto) => void;
 }
 
 const usdFormatter = new Intl.NumberFormat('en-US', {
@@ -37,7 +37,7 @@ export function ProductGrid({
   activeLabel,
   hasActiveFilter,
   onResetFilter,
-  onAddToCart,
+  onSelectProduct,
 }: ProductGridProps) {
   const categoriaById = new Map(
     categorias.map((categoria) => [categoria.idCategoria, categoria.nombre]),
@@ -108,52 +108,54 @@ export function ProductGrid({
                   key={producto.idProducto}
                   className="group flex flex-col"
                 >
-                  {/* Imagen editorial */}
-                  <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#1F1E1C]/12 bg-[#1F1E1C]/5">
-                    <img
-                      src={mainImg}
-                      alt={producto.nombre}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                    {hoverImg && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(producto)}
+                    aria-label={`Ver detalles de ${producto.nombre}`}
+                    className="flex flex-col text-left cursor-pointer focus:outline-none"
+                  >
+                    {/* Imagen editorial */}
+                    <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#1F1E1C]/12 bg-[#1F1E1C]/5">
                       <img
-                        src={hoverImg}
-                        alt=""
-                        aria-hidden="true"
+                        src={mainImg}
+                        alt={producto.nombre}
                         loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                        className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                       />
-                    )}
+                      {hoverImg && (
+                        <img
+                          src={hoverImg}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                        />
+                      )}
 
-                    {producto.enTendencia && (
-                      <span className="absolute top-3 left-3 bg-[#4B584A] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[#FAF8F5]">
-                        Tendencia
+                      {producto.enTendencia && (
+                        <span className="absolute top-3 left-3 bg-[#4B584A] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[#FAF8F5]">
+                          Tendencia
+                        </span>
+                      )}
+
+                      <span className="absolute inset-x-3 bottom-3 bg-[#1F1E1C]/92 py-2.5 text-center text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] opacity-100 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300 group-hover:bg-[#4B584A]">
+                        Ver detalle
                       </span>
-                    )}
+                    </div>
 
-                    <button
-                      type="button"
-                      onClick={() => onAddToCart(producto)}
-                      aria-label={`Agregar ${producto.nombre} al carrito`}
-                      className="absolute inset-x-3 bottom-3 bg-[#1F1E1C]/92 py-2.5 text-[11px] uppercase tracking-[0.18em] text-[#FAF8F5] opacity-100 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300 hover:bg-[#4B584A] cursor-pointer"
-                    >
-                      Añadir
-                    </button>
-                  </div>
-
-                  {/* Información de producto */}
-                  <div className="pt-4 space-y-1.5">
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-[#4B584A]">
-                      {categoriaNombre}
-                    </p>
-                    <h3 className="font-serif text-sm sm:text-base lg:text-[1.05rem] font-normal leading-snug text-[#1F1E1C] group-hover:text-[#4B584A] transition-colors">
-                      {producto.nombre}
-                    </h3>
-                    <p className="pt-0.5 text-xs sm:text-sm font-medium tracking-[0.06em] text-[#1F1E1C]/80">
-                      {usdFormatter.format(producto.precioVenta)} USD
-                    </p>
-                  </div>
+                    {/* Información de producto */}
+                    <div className="pt-4 space-y-1.5">
+                      <p className="text-[11px] uppercase tracking-[0.16em] text-[#4B584A]">
+                        {categoriaNombre}
+                      </p>
+                      <h3 className="font-serif text-sm sm:text-base lg:text-[1.05rem] font-normal leading-snug text-[#1F1E1C] group-hover:text-[#4B584A] transition-colors">
+                        {producto.nombre}
+                      </h3>
+                      <p className="pt-0.5 text-xs sm:text-sm font-medium tracking-[0.06em] text-[#1F1E1C]/80">
+                        {usdFormatter.format(producto.precioVenta)} USD
+                      </p>
+                    </div>
+                  </button>
                 </article>
               );
             })}
