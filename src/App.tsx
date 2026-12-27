@@ -1,19 +1,13 @@
 import { useMemo, useState } from 'react';
 import { CartDrawer } from './components/CartDrawer';
 import { EditorialCategories } from './components/EditorialCategories';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ProductGrid } from './components/ProductGrid';
-import {
-  BRAND_NAME,
-  banners,
-  categorias,
-  productos,
-} from './data/mockCatalog';
+import { banners, categorias, productos } from './data/mockCatalog';
 import type { Producto } from './types/catalog';
-
-const CURRENT_YEAR = new Date().getFullYear();
 
 function App() {
   const [selectedCategoriaId, setSelectedCategoriaId] = useState<number | null>(null);
@@ -157,31 +151,16 @@ function App() {
 
       <CartDrawer />
 
-      <footer
-        id="contacto"
-        className="w-full bg-[#FAF8F5] border-t border-[#1F1E1C]/15"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-3">
-              <p className="font-serif text-xl sm:text-2xl tracking-[0.34em] uppercase text-[#1F1E1C]">
-                {BRAND_NAME}
-              </p>
-              <p className="max-w-md text-xs sm:text-sm leading-relaxed text-[#1F1E1C]/65">
-                Prendas contemporáneas de líneas depuradas y tejidos naturales para un armario atemporal.
-              </p>
-            </div>
-
-            <div className="space-y-2 text-xs tracking-[0.14em] uppercase text-[#1F1E1C]/70 sm:text-right">
-              <p className="text-[#4B584A] font-medium">Atención y Contacto</p>
-              <p>hola@kea-studio.com</p>
-              <p className="text-[11px] text-[#1F1E1C]/50">
-                © {CURRENT_YEAR} {BRAND_NAME}. Todos los derechos reservados.
-              </p>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer
+        onSelectGenero={(genero) => {
+          handleSelectGenero(genero);
+          scrollToCatalog();
+        }}
+        onSelectNovedades={() => {
+          handleSelectCategoria(null);
+          scrollToCatalog();
+        }}
+      />
     </div>
   );
 }

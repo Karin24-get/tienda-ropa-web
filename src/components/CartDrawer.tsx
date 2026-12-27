@@ -1,12 +1,40 @@
 import { useEffect, useState } from 'react';
 import { useCart } from '../context/cartStore';
+import type { CartItem } from '../context/cartStore';
+import { BRAND_NAME } from '../data/mockCatalog';
 import type { Producto } from '../types/catalog';
+
+const WHATSAPP_NUMBERS = [
+  { label: 'WhatsApp 1 (0981092879)', number: '593981092879' },
+  { label: 'WhatsApp 2 (0963136429)', number: '593963136429' },
+] as const;
 
 const usdFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
   minimumFractionDigits: 2,
 });
+
+function buildWhatsAppOrderUrl(
+  phoneNumber: string,
+  items: CartItem[],
+  total: number,
+): string {
+  const lines = [
+    `Hola ${BRAND_NAME}, deseo confirmar mi pedido (envío dentro de Ecuador):`,
+    '',
+    ...items.map((item) => {
+      const lineSubtotal = usdFormatter.format(
+        item.producto.precioVenta * item.cantidad,
+      );
+      return `• ${item.producto.nombre} | Talla: ${item.talla} | Cant: ${item.cantidad} | Subtotal: ${lineSubtotal} USD`;
+    }),
+    '',
+    `Total: ${usdFormatter.format(total)} USD`,
+  ];
+
+  return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
 
 function getThumbnail(producto: Producto): string {
   const principal = producto.imagenes.find((img) => img.esPrincipal);
@@ -55,6 +83,17 @@ function CartDrawerContent() {
     clearCart,
   } = useCart();
   const [checkoutDone, setCheckoutDone] = useState(false);
+  const [lastOrderUrl, setLastOrderUrl] = useState('');
+  const [lastWhatsAppLabel, setLastWhatsAppLabel] = useState('');
+
+  const handleConfirmWhatsApp = (phoneNumber: string, label: string) => {
+    const whatsappUrl = buildWhatsAppOrderUrl(phoneNumber, items, subtotal);
+    setLastOrderUrl(whatsappUrl);
+    setLastWhatsAppLabel(label);
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    clearCart();
+    setCheckoutDone(true);
+  };
 
   return (
     <div
@@ -109,21 +148,33 @@ function CartDrawerContent() {
           {checkoutDone ? (
             <div className="py-12 text-center space-y-4 border border-[#4B584A]/30 bg-[#4B584A]/8 px-6">
               <p className="text-[11px] uppercase tracking-[0.2em] text-[#4B584A] font-medium">
-                Pedido registrado
+                Pedido listo en WhatsApp
               </p>
               <p className="font-serif text-2xl text-[#1F1E1C]">
-                Gracias por elegir KÉA
+                Gracias por elegir {BRAND_NAME}
               </p>
               <p className="text-xs leading-relaxed text-[#1F1E1C]/70">
-                Tu selección ha sido reservada. Pronto recibirás los detalles de envío.
+                Abrimos tu resumen de compra en {lastWhatsAppLabel || 'WhatsApp'} para coordinar el envío dentro de Ecuador.
               </p>
-              <button
-                type="button"
-                onClick={closeCart}
-                className="mt-2 bg-[#1F1E1C] px-6 py-3 text-xs uppercase tracking-[0.18em] text-[#FAF8F5] hover:bg-[#4B584A] transition-colors cursor-pointer"
-              >
-                Seguir explorando
-              </button>
+              <div className="pt-2 flex flex-col gap-2.5">
+                {lastOrderUrl && (
+                  <a
+                    href={lastOrderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block w-full bg-[#4B584A] px-6 py-3 text-xs uppercase tracking-[0.18em] text-[#FAF8F5] hover:bg-[#1F1E1C] transition-colors"
+                  >
+                    Abrir WhatsApp nuevamente
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={closeCart}
+                  className="w-full border border-[#1F1E1C] px-6 py-3 text-xs uppercase tracking-[0.18em] text-[#1F1E1C] hover:bg-[#1F1E1C] hover:text-[#FAF8F5] transition-colors cursor-pointer"
+                >
+                  Seguir explorando
+                </button>
+              </div>
             </div>
           ) : items.length === 0 ? (
             <div className="py-16 text-center space-y-4">
@@ -223,16 +274,24 @@ function CartDrawerContent() {
             </div>
 
             <div className="space-y-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  clearCart();
-                  setCheckoutDone(true);
-                }}
-                className="w-full bg-[#1F1E1C] py-3.5 text-xs uppercase tracking-[0.2em] text-[#FAF8F5] transition-colors hover:bg-[#4B584A] cursor-pointer"
-              >
-                Finalizar compra
-              </button>
+              <p className="text-[10px] uppercase tracking-[0.18em] text-[#4B584A] text-center">
+                Elige una línea de WhatsApp • Envíos solo en Ecuador
+              </p>
+              {WHATSAPP_NUMBERS.map((line, index) => (
+                <button
+                  key={line.number}
+                  type="button"
+                  onClick={() => handleConfirmWhatsApp(line.number, line.label)}
+                  className={[
+                    'w-full py-3 text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer',
+                    index === 0
+                      ? 'bg-[#1F1E1C] text-[#FAF8F5] hover:bg-[#4B584A]'
+                      : 'border border-[#1F1E1C] bg-[#FAF8F5] text-[#1F1E1C] hover:bg-[#4B584A] hover:border-[#4B584A] hover:text-[#FAF8F5]',
+                  ].join(' ')}
+                >
+                  Pedir por {line.label}
+                </button>
+              ))}
               <button
                 type="button"
                 onClick={clearCart}
