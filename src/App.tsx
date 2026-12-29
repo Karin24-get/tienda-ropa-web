@@ -4,6 +4,8 @@ import { EditorialCategories } from './components/EditorialCategories';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { InfoPages } from './components/InfoPages';
+import type { InfoPageKey } from './components/InfoPages';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ProductGrid } from './components/ProductGrid';
 import { banners, categorias, productos } from './data/mockCatalog';
@@ -13,6 +15,7 @@ function App() {
   const [selectedCategoriaId, setSelectedCategoriaId] = useState<number | null>(null);
   const [activeGenero, setActiveGenero] = useState<'Dama' | 'Caballero' | ''>('');
   const [selectedProduct, setSelectedProduct] = useState<Producto | null>(null);
+  const [activeInfoPage, setActiveInfoPage] = useState<InfoPageKey | null>(null);
 
   const categoriaById = useMemo(
     () => new Map(categorias.map((categoria) => [categoria.idCategoria, categoria])),
@@ -20,11 +23,14 @@ function App() {
   );
 
   const scrollToCatalog = () => {
-    const target = document.getElementById('novedades');
-    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.requestAnimationFrame(() => {
+      const target = document.getElementById('novedades');
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   };
 
   const handleSelectGenero = (genero: 'Dama' | 'Caballero' | '') => {
+    setActiveInfoPage(null);
     setActiveGenero(genero);
     if (genero === '') {
       setSelectedCategoriaId(null);
@@ -35,6 +41,16 @@ function App() {
       (categoria) => categoria.slug === genero.toLowerCase(),
     );
     setSelectedCategoriaId(matchingCategoria?.idCategoria ?? null);
+  };
+
+  const handleOpenInfoPage = (page: InfoPageKey) => {
+    setActiveInfoPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCloseInfoPage = () => {
+    setActiveInfoPage(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectCategoria = (idCategoria: number | null) => {
@@ -124,23 +140,33 @@ function App() {
       />
 
       <main className="flex-1">
-        <Hero banners={banners} onAction={handleHeroAction} />
+        {activeInfoPage ? (
+          <InfoPages
+            page={activeInfoPage}
+            onSelectPage={handleOpenInfoPage}
+            onBack={handleCloseInfoPage}
+          />
+        ) : (
+          <>
+            <Hero banners={banners} onAction={handleHeroAction} />
 
-        <EditorialCategories
-          categorias={categorias}
-          selectedCategoriaId={selectedCategoriaId}
-          onSelectCategoria={handleSelectCategoria}
-          totalProductos={productos.filter((p) => p.estado === 'Activo').length}
-        />
+            <EditorialCategories
+              categorias={categorias}
+              selectedCategoriaId={selectedCategoriaId}
+              onSelectCategoria={handleSelectCategoria}
+              totalProductos={productos.filter((p) => p.estado === 'Activo').length}
+            />
 
-        <ProductGrid
-          productos={visibleProductos}
-          categorias={categorias}
-          activeLabel={activeLabel}
-          hasActiveFilter={hasActiveFilter}
-          onResetFilter={() => handleSelectCategoria(null)}
-          onSelectProduct={setSelectedProduct}
-        />
+            <ProductGrid
+              productos={visibleProductos}
+              categorias={categorias}
+              activeLabel={activeLabel}
+              hasActiveFilter={hasActiveFilter}
+              onResetFilter={() => handleSelectCategoria(null)}
+              onSelectProduct={setSelectedProduct}
+            />
+          </>
+        )}
       </main>
 
       <ProductDetailModal
@@ -152,14 +178,20 @@ function App() {
       <CartDrawer />
 
       <Footer
+        onSelectInicio={() => {
+          handleSelectGenero('');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         onSelectGenero={(genero) => {
           handleSelectGenero(genero);
           scrollToCatalog();
         }}
         onSelectNovedades={() => {
+          setActiveInfoPage(null);
           handleSelectCategoria(null);
           scrollToCatalog();
         }}
+        onOpenInfoPage={handleOpenInfoPage}
       />
     </div>
   );
