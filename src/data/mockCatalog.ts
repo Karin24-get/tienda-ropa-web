@@ -697,73 +697,6 @@ export const productos: Producto[] = [
     ],
   },
   {
-    idProducto: 33,
-    idCategoria: 1,
-    nombre: 'Camisa Manga Larga Rosa Tommy Hilfiger',
-    descripcion:
-      'Camisa Tommy Hilfiger de manga larga para dama en tono rosa suave, confeccionada en algodón estructurado de corte clásico.',
-    precioVenta: 55,
-    enTendencia: true,
-    estado: 'Activo',
-    fechaCreacion: '2026-12-22T10:00:00Z',
-    imagenes: [
-      {
-        idImagen: 133,
-        idProducto: 33,
-        urlImagen: '/productos/camisa-rosa-tommy-manga-larga.jpeg',
-        esPrincipal: true,
-        orden: 1,
-      },
-    ],
-    variantes: [
-      {
-        idVariante: 1148,
-        idProducto: 33,
-        talla: 'XS',
-        color: 'Rosa',
-        codigoHex: '#E3B5BE',
-        sku: 'KEA-CMS-TH-ROS-XS',
-        stockActual: 3,
-      },
-      {
-        idVariante: 1149,
-        idProducto: 33,
-        talla: 'S',
-        color: 'Rosa',
-        codigoHex: '#E3B5BE',
-        sku: 'KEA-CMS-TH-ROS-S',
-        stockActual: 5,
-      },
-      {
-        idVariante: 1150,
-        idProducto: 33,
-        talla: 'M',
-        color: 'Rosa',
-        codigoHex: '#E3B5BE',
-        sku: 'KEA-CMS-TH-ROS-M',
-        stockActual: 5,
-      },
-      {
-        idVariante: 1151,
-        idProducto: 33,
-        talla: 'L',
-        color: 'Rosa',
-        codigoHex: '#E3B5BE',
-        sku: 'KEA-CMS-TH-ROS-L',
-        stockActual: 3,
-      },
-      {
-        idVariante: 1152,
-        idProducto: 33,
-        talla: 'XL',
-        color: 'Rosa',
-        codigoHex: '#E3B5BE',
-        sku: 'KEA-CMS-TH-ROS-XL',
-        stockActual: 2,
-      },
-    ],
-  },
-  {
     idProducto: 34,
     idCategoria: 1,
     nombre: 'Poncho / Ruana Café y Negro Michael Kors',
@@ -794,12 +727,83 @@ export const productos: Producto[] = [
       },
     ],
   },
+
+  // =========================================================================
+  // CABALLERO (idCategoria: 2)
+  // =========================================================================
+  {
+    idProducto: 33,
+    idCategoria: 2,
+    nombre: 'Camisa Manga Larga Rosa Tommy Hilfiger',
+    descripcion:
+      'Camisa Tommy Hilfiger de manga larga para caballero en tono rosa suave, confeccionada en algodón estructurado de corte clásico. Talla S según etiqueta.',
+    precioVenta: 55,
+    enTendencia: true,
+    estado: 'Activo',
+    fechaCreacion: '2026-12-22T10:00:00Z',
+    imagenes: [
+      {
+        idImagen: 133,
+        idProducto: 33,
+        urlImagen: '/productos/camisa-rosa-tommy-manga-larga.jpeg',
+        esPrincipal: true,
+        orden: 1,
+      },
+    ],
+    variantes: [
+      {
+        idVariante: 1148,
+        idProducto: 33,
+        talla: 'XS',
+        color: 'Rosa',
+        codigoHex: '#E3B5BE',
+        sku: 'KEA-CMS-TH-ROS-XS',
+        stockActual: 0,
+      },
+      {
+        idVariante: 1149,
+        idProducto: 33,
+        talla: 'S',
+        color: 'Rosa',
+        codigoHex: '#E3B5BE',
+        sku: 'KEA-CMS-TH-ROS-S',
+        stockActual: 5,
+      },
+      {
+        idVariante: 1150,
+        idProducto: 33,
+        talla: 'M',
+        color: 'Rosa',
+        codigoHex: '#E3B5BE',
+        sku: 'KEA-CMS-TH-ROS-M',
+        stockActual: 0,
+      },
+      {
+        idVariante: 1151,
+        idProducto: 33,
+        talla: 'L',
+        color: 'Rosa',
+        codigoHex: '#E3B5BE',
+        sku: 'KEA-CMS-TH-ROS-L',
+        stockActual: 0,
+      },
+      {
+        idVariante: 1152,
+        idProducto: 33,
+        talla: 'XL',
+        color: 'Rosa',
+        codigoHex: '#E3B5BE',
+        sku: 'KEA-CMS-TH-ROS-XL',
+        stockActual: 0,
+      },
+    ],
+  },
   {
     idProducto: 35,
-    idCategoria: 1,
+    idCategoria: 2,
     nombre: 'Jogger Deportivo Negro Adidas Franjas Blancas',
     descripcion:
-      'Jogger deportivo Adidas en negro con franjas blancas laterales y cintura elástica cómoda. Talla disponible: M mujer.',
+      'Jogger deportivo Adidas en negro con franjas blancas laterales y cintura elástica cómoda. Talla disponible: M.',
     precioVenta: 45,
     enTendencia: false,
     estado: 'Activo',
@@ -836,9 +840,9 @@ export const productos: Producto[] = [
         idVariante: 1156,
         idProducto: 35,
         talla: 'M',
-        color: 'Negro / Blanco (M mujer)',
+        color: 'Negro / Blanco',
         codigoHex: '#1F1E1C',
-        sku: 'KEA-JGR-ADD-M-MUJ',
+        sku: 'KEA-JGR-ADD-M',
         stockActual: 2,
       },
       {
@@ -861,10 +865,6 @@ export const productos: Producto[] = [
       },
     ],
   },
-
-  // =========================================================================
-  // CABALLERO (idCategoria: 2)
-  // =========================================================================
   {
     idProducto: 10,
     idCategoria: 2,
