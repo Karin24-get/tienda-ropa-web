@@ -51,7 +51,7 @@ export const categorias: Categoria[] = [
     nombre: 'Accesorios',
     slug: 'accesorios',
     genero: 'Unisex',
-    imagenUrl: '/productos/mochila-negra-relieve.jpg',
+    imagenUrl: '/productos/mochila-negra-relieve.jpeg',
     activa: true,
   },
 ];
@@ -2236,7 +2236,7 @@ export const productos: Producto[] = [
       {
         idImagen: 129,
         idProducto: 29,
-        urlImagen: '/productos/mochila-negra-relieve.jpg',
+        urlImagen: '/productos/mochila-negra-relieve.jpeg',
         esPrincipal: true,
         orden: 1,
       },
