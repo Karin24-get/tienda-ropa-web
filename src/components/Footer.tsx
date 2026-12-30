@@ -147,10 +147,10 @@ export function Footer({
             </ul>
           </div>
 
-          {/* Columna 3: Enlaces informativos */}
+          {/* Columna 3: Políticas de la tienda */}
           <div className="space-y-4">
             <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#4B584A] font-medium">
-              Información
+              Políticas de la tienda
             </h3>
             <ul className="space-y-3 text-xs uppercase tracking-[0.14em] text-[#1F1E1C]/75">
               <li>
@@ -181,9 +181,10 @@ export function Footer({
                 </button>
               </li>
             </ul>
-            <p className="pt-2 text-xs leading-relaxed text-[#1F1E1C]/60">
-              Cambios fáciles hasta 15 días en prendas sin uso y con etiqueta.
-            </p>
+            <div className="pt-2 space-y-1.5 text-xs leading-relaxed text-[#1F1E1C]/65">
+              <p>Pagos coordinados por WhatsApp o transferencia bancaria en Ecuador.</p>
+              <p>Cambios fáciles hasta 15 días en prendas sin uso y con etiqueta.</p>
+            </div>
           </div>
 
           {/* Columna 4: Contacto y logística en Ecuador */}

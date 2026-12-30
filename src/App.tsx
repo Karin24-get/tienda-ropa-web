@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CartDrawer } from './components/CartDrawer';
+import { ClubKeaModal } from './components/ClubKeaModal';
 import { EditorialCategories } from './components/EditorialCategories';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -9,8 +10,18 @@ import { InfoPages } from './components/InfoPages';
 import type { InfoPageKey } from './components/InfoPages';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ProductGrid } from './components/ProductGrid';
+import { SearchModal } from './components/SearchModal';
+import type { QuickCategoryKey } from './components/SearchModal';
 import { banners, categorias, productos } from './data/mockCatalog';
 import type { Producto } from './types/catalog';
+
+function hasStoredClubMember(): boolean {
+  try {
+    return Boolean(window.localStorage.getItem('kea_club_member'));
+  } catch {
+    return false;
+  }
+}
 
 function App() {
   const [selectedCategoriaId, setSelectedCategoriaId] = useState<number | null>(null);
@@ -19,6 +30,11 @@ function App() {
   const [activeNav, setActiveNav] = useState<NavSection>('inicio');
   const [selectedProduct, setSelectedProduct] = useState<Producto | null>(null);
   const [activeInfoPage, setActiveInfoPage] = useState<InfoPageKey | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [clubOpen, setClubOpen] = useState(false);
+  const [isClubMember, setIsClubMember] = useState<boolean>(() =>
+    hasStoredClubMember(),
+  );
 
   const categoriaById = useMemo(
     () => new Map(categorias.map((categoria) => [categoria.idCategoria, categoria])),
@@ -254,6 +270,20 @@ function App() {
       ? (categoriaById.get(selectedProduct.idCategoria)?.nombre ?? 'Colección')
       : '';
 
+  const handleQuickCategoryFromSearch = (category: QuickCategoryKey) => {
+    if (category === 'dama') {
+      handleSelectGenero('Dama');
+    } else if (category === 'caballero') {
+      handleSelectGenero('Caballero');
+    } else if (category === 'nino') {
+      handleSelectGenero('Niño');
+    } else if (category === 'calzado') {
+      handleSelectCalzado();
+    } else {
+      handleSelectAccesorios();
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1F1E1C]">
       <Header
@@ -265,6 +295,9 @@ function App() {
         onSelectAccesorios={handleSelectAccesorios}
         onSelectNovedades={handleSelectNovedades}
         onSelectContacto={handleSelectContacto}
+        onOpenSearch={() => setSearchOpen(true)}
+        onOpenClub={() => setClubOpen(true)}
+        isClubMember={isClubMember}
       />
 
       <main className="flex-1">
@@ -304,6 +337,19 @@ function App() {
       />
 
       <CartDrawer />
+
+      <SearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onSelectProduct={setSelectedProduct}
+        onSelectQuickCategory={handleQuickCategoryFromSearch}
+      />
+
+      <ClubKeaModal
+        isOpen={clubOpen}
+        onClose={() => setClubOpen(false)}
+        onRegistered={() => setIsClubMember(true)}
+      />
 
       <Footer
         onSelectInicio={handleSelectInicio}

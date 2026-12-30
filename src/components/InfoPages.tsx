@@ -38,9 +38,9 @@ const FAQ_ITEMS = [
       'Sí. Realizamos envíos seguros únicamente dentro de Ecuador. Una vez confirmado tu pedido por WhatsApp, despachamos tu compra con número de guía para seguimiento. El tiempo estimado de entrega es de 24 a 48 horas laborables en ciudades principales y hasta 72 horas en cantones secundarios.',
   },
   {
-    question: '¿Cómo realizo mi pedido por WhatsApp?',
+    question: '¿Cómo realizo mi pedido y qué métodos de pago aceptan?',
     answer:
-      'Agrega al carrito las prendas y tallas que deseas y abre el ícono del carrito en la parte superior. Al elegir “Pedir por WhatsApp 1 (0981092879)” o “Pedir por WhatsApp 2 (0963136429)”, se generará automáticamente un mensaje con el detalle completo de tu selección, cantidades, subtotales y total en USD para confirmar pago y dirección de entrega.',
+      'Agrega al carrito las prendas y tallas que deseas y abre el ícono de la bolsa en la parte superior. Al elegir “Pedir por WhatsApp 1 (0981092879)” o “Pedir por WhatsApp 2 (0963136429)”, se generará automáticamente un mensaje con el detalle completo de tu selección, cantidades, subtotales y total en USD. Los pagos se coordinan directamente por WhatsApp mediante transferencia bancaria en Ecuador.',
   },
   {
     question: '¿El stock mostrado en la tienda está actualizado?',
@@ -213,10 +213,10 @@ export function InfoPages({ page, onSelectPage, onBack }: InfoPagesProps) {
             <div className="space-y-8 border-t border-[#1F1E1C]/12 pt-8 text-sm leading-relaxed text-[#1F1E1C]/78">
               <section className="space-y-2">
                 <h2 className="font-serif text-xl text-[#1F1E1C]">
-                  1. Precios y confirmación de pedido
+                  1. Precios y métodos de pago en Ecuador
                 </h2>
                 <p>
-                  Todos los precios del catálogo de {BRAND_NAME} se muestran en dólares estadounidenses (USD). El pedido se formaliza una vez que confirmas tu resumen de compra por WhatsApp y validamos el pago y stock real de la talla elegida.
+                  Todos los precios del catálogo de {BRAND_NAME} se muestran en dólares estadounidenses (USD). El pedido y el pago se coordinan directamente por WhatsApp mediante transferencia bancaria en Ecuador, validando de inmediato el stock real de la talla elegida.
                 </p>
               </section>
 

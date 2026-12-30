@@ -22,6 +22,9 @@ export interface HeaderProps {
   onSelectAccesorios?: () => void;
   onSelectNovedades?: () => void;
   onSelectContacto?: () => void;
+  onOpenSearch?: () => void;
+  onOpenClub?: () => void;
+  isClubMember?: boolean;
 }
 
 export function Header({
@@ -34,6 +37,9 @@ export function Header({
   onSelectAccesorios,
   onSelectNovedades,
   onSelectContacto,
+  onOpenSearch,
+  onOpenClub,
+  isClubMember = false,
 }: HeaderProps) {
   const { totalItems, openCart } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -130,7 +136,7 @@ export function Header({
       {/* Barra superior editorial */}
       <div className="bg-[#4B584A] text-[#FAF8F5]">
         <div className="mx-auto max-w-7xl px-4 py-2 text-center text-[11px] sm:text-xs tracking-[0.08em] leading-snug">
-          Envíos a todo el país • Cambios fáciles hasta 15 días • Stock real actualizado
+          Envíos a todo el Ecuador • Cambios fáciles hasta 15 días • Stock real actualizado
         </div>
       </div>
 
@@ -270,11 +276,13 @@ export function Header({
             </button>
           </nav>
 
-          {/* Derecha: acciones (búsqueda, favoritos, carrito) */}
+          {/* Derecha: acciones (lupa búsqueda, bolsa carrito, casita Club KÉA) */}
           <div className="flex items-center justify-end gap-1 sm:gap-2 lg:flex-1">
             <button
               type="button"
-              aria-label="Buscar prendas"
+              onClick={onOpenSearch}
+              aria-label="Buscar prendas en el catálogo"
+              title="Buscar"
               className="p-2 text-[#1F1E1C] hover:text-[#4B584A] transition-colors cursor-pointer"
             >
               <svg
@@ -294,27 +302,9 @@ export function Header({
 
             <button
               type="button"
-              aria-label="Favoritos"
-              className="p-2 text-[#1F1E1C] hover:text-[#4B584A] transition-colors cursor-pointer"
-            >
-              <svg
-                className="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-              </svg>
-            </button>
-
-            <button
-              type="button"
               onClick={openCart}
               aria-label={`Carrito de compras, ${displayedCartCount} ${displayedCartCount === 1 ? 'artículo' : 'artículos'}`}
+              title="Carrito de compras"
               className="relative p-2 text-[#1F1E1C] hover:text-[#4B584A] transition-colors cursor-pointer"
             >
               <svg
@@ -336,11 +326,40 @@ export function Header({
                   'absolute top-0.5 right-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-medium leading-none transition-colors',
                   displayedCartCount > 0
                     ? 'bg-[#4B584A] text-[#FAF8F5]'
-                    : 'bg-[#E6E1D9] text-[#1F1E1C]',
+                    : 'bg-[#1F1E1C]/12 text-[#1F1E1C]',
                 ].join(' ')}
               >
                 {displayedCartCount > 99 ? '99+' : displayedCartCount}
               </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenClub}
+              aria-label="Club KÉA — Promociones y Rifas"
+              title="Club KÉA — Promociones y Rifas"
+              className="relative p-2 text-[#1F1E1C] hover:text-[#4B584A] transition-colors cursor-pointer"
+            >
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m3 10 9-7 9 7" />
+                <path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10" />
+                <path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6" />
+              </svg>
+              {isClubMember && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#4B584A]"
+                />
+              )}
             </button>
           </div>
         </div>
