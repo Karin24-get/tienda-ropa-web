@@ -147,7 +147,7 @@ export function Footer({
             </ul>
           </div>
 
-          {/* Columna 3: Políticas de la tienda */}
+          {/* Columna 3: Políticas de la tienda y Métodos de pago */}
           <div className="space-y-4">
             <h3 className="text-[11px] uppercase tracking-[0.22em] text-[#4B584A] font-medium">
               Políticas de la tienda
@@ -181,9 +181,27 @@ export function Footer({
                 </button>
               </li>
             </ul>
-            <div className="pt-2 space-y-1.5 text-xs leading-relaxed text-[#1F1E1C]/65">
-              <p>Pagos coordinados por WhatsApp o transferencia bancaria en Ecuador.</p>
-              <p>Cambios fáciles hasta 15 días en prendas sin uso y con etiqueta.</p>
+
+            <div className="pt-3 border-t border-[#1F1E1C]/12 space-y-2">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#4B584A] font-medium">
+                Métodos de pago
+              </p>
+              <ul className="space-y-1.5 text-xs leading-relaxed text-[#1F1E1C]/72">
+                <li className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4B584A]"
+                  />
+                  <span>Transferencia bancaria (coordinación por WhatsApp)</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4B584A]"
+                  />
+                  <span>Efectivo (contra entrega en Ambato y Guaranda)</span>
+                </li>
+              </ul>
             </div>
           </div>
 
@@ -195,7 +213,9 @@ export function Footer({
 
             <div className="space-y-1.5 text-xs leading-relaxed text-[#1F1E1C]/72">
               <p className="font-medium text-[#1F1E1C]">{BUSINESS_HOURS}</p>
-              <p>Atención y envíos únicamente dentro de Ecuador.</p>
+              <p>
+                Atención y entregas en Ambato y Guaranda • Envíos a todo el Ecuador
+              </p>
             </div>
 
             <div className="flex flex-col gap-2.5 pt-1">
@@ -262,7 +282,7 @@ export function Footer({
           <p>
             © {CURRENT_YEAR} {BRAND_NAME}. Todos los derechos reservados.
           </p>
-          <p>Ecuador • Moda Editorial</p>
+          <p>Ambato y Guaranda • Envíos a todo el Ecuador</p>
         </div>
       </div>
     </footer>

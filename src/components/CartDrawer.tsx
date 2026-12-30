@@ -274,8 +274,11 @@ function CartDrawerContent() {
             </div>
 
             <div className="space-y-2.5">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-[#4B584A] text-center">
-                Elige una línea de WhatsApp • Envíos solo en Ecuador
+              <p className="border border-[#4B584A]/25 bg-[#4B584A]/8 px-3 py-2 text-[11px] leading-snug text-[#4B584A] text-center">
+                Pagos por transferencia bancaria o efectivo (Ambato y Guaranda)
+              </p>
+              <p className="text-[10px] uppercase tracking-[0.18em] text-[#1F1E1C]/65 text-center">
+                Elige una línea de WhatsApp • Envíos a todo el Ecuador
               </p>
               {WHATSAPP_NUMBERS.map((line, index) => (
                 <button

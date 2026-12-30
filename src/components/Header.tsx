@@ -136,7 +136,7 @@ export function Header({
       {/* Barra superior editorial */}
       <div className="bg-[#4B584A] text-[#FAF8F5]">
         <div className="mx-auto max-w-7xl px-4 py-2 text-center text-[11px] sm:text-xs tracking-[0.08em] leading-snug">
-          Envíos a todo el Ecuador • Cambios fáciles hasta 15 días • Stock real actualizado
+          Atención y entregas en Ambato y Guaranda • Envíos a todo el Ecuador • Stock real actualizado
         </div>
       </div>
 

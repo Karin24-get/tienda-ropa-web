@@ -40,7 +40,7 @@ const FAQ_ITEMS = [
   {
     question: '¿Cómo realizo mi pedido y qué métodos de pago aceptan?',
     answer:
-      'Agrega al carrito las prendas y tallas que deseas y abre el ícono de la bolsa en la parte superior. Al elegir “Pedir por WhatsApp 1 (0981092879)” o “Pedir por WhatsApp 2 (0963136429)”, se generará automáticamente un mensaje con el detalle completo de tu selección, cantidades, subtotales y total en USD. Los pagos se coordinan directamente por WhatsApp mediante transferencia bancaria en Ecuador.',
+      'Agrega al carrito las prendas y tallas que deseas y abre el ícono de la bolsa en la parte superior. Al elegir “Pedir por WhatsApp 1 (0981092879)” o “Pedir por WhatsApp 2 (0963136429)”, se generará automáticamente un mensaje con el detalle completo de tu selección y total en USD. Aceptamos únicamente transferencia bancaria (coordinación por WhatsApp) y efectivo contra entrega en Ambato y Guaranda.',
   },
   {
     question: '¿El stock mostrado en la tienda está actualizado?',
@@ -216,16 +216,16 @@ export function InfoPages({ page, onSelectPage, onBack }: InfoPagesProps) {
                   1. Precios y métodos de pago en Ecuador
                 </h2>
                 <p>
-                  Todos los precios del catálogo de {BRAND_NAME} se muestran en dólares estadounidenses (USD). El pedido y el pago se coordinan directamente por WhatsApp mediante transferencia bancaria en Ecuador, validando de inmediato el stock real de la talla elegida.
+                  Todos los precios del catálogo de {BRAND_NAME} se muestran en dólares estadounidenses (USD). Aceptamos únicamente transferencia bancaria (coordinada directamente por WhatsApp) y efectivo contra entrega en Ambato y Guaranda.
                 </p>
               </section>
 
               <section className="space-y-2">
                 <h2 className="font-serif text-xl text-[#1F1E1C]">
-                  2. Envíos exclusivos dentro de Ecuador
+                  2. Entregas en Ambato y Guaranda • Envíos a todo el Ecuador
                 </h2>
                 <p>
-                  Nuestra atención comercial y logística de envíos opera únicamente dentro del territorio ecuatoriano. El costo y tiempo estimado de entrega se informan de manera transparente antes de confirmar tu despacho.
+                  Ofrecemos atención y entregas directas en Ambato y Guaranda, además de envíos seguros a todo el Ecuador. El costo y tiempo estimado de entrega se informan de manera transparente antes de confirmar tu despacho.
                 </p>
               </section>
 
