@@ -15,6 +15,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 export interface FooterProps {
   onSelectInicio: () => void;
   onSelectGenero: (genero: 'Dama' | 'Caballero' | 'Niño' | '') => void;
+  onSelectCalzado?: () => void;
   onSelectNovedades: () => void;
   onOpenInfoPage: (page: InfoPageKey) => void;
 }
@@ -22,6 +23,7 @@ export interface FooterProps {
 export function Footer({
   onSelectInicio,
   onSelectGenero,
+  onSelectCalzado,
   onSelectNovedades,
   onOpenInfoPage,
 }: FooterProps) {
@@ -109,6 +111,17 @@ export function Footer({
                   Niño
                 </button>
               </li>
+              {onSelectCalzado && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={onSelectCalzado}
+                    className="hover:text-[#4B584A] transition-colors cursor-pointer"
+                  >
+                    Calzado
+                  </button>
+                </li>
+              )}
               <li>
                 <button
                   type="button"

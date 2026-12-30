@@ -7,6 +7,7 @@ export type NavSection =
   | 'dama'
   | 'caballero'
   | 'nino'
+  | 'calzado'
   | 'novedades'
   | 'contacto';
 
@@ -16,6 +17,7 @@ export interface HeaderProps {
   activeGenero: string;
   activeNav?: NavSection;
   onSelectInicio?: () => void;
+  onSelectCalzado?: () => void;
   onSelectNovedades?: () => void;
   onSelectContacto?: () => void;
 }
@@ -26,6 +28,7 @@ export function Header({
   activeGenero,
   activeNav,
   onSelectInicio,
+  onSelectCalzado,
   onSelectNovedades,
   onSelectContacto,
 }: HeaderProps) {
@@ -57,6 +60,17 @@ export function Header({
   const handleSelectGenero = (genero: 'Dama' | 'Caballero' | 'Niño' | '') => {
     setMobileMenuOpen(false);
     onSelectGenero(genero);
+  };
+
+  const handleCalzadoClick = () => {
+    setMobileMenuOpen(false);
+    if (onSelectCalzado) {
+      onSelectCalzado();
+    } else {
+      document
+        .getElementById('novedades')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const handleNovedadesClick = () => {
@@ -174,7 +188,7 @@ export function Header({
           {/* Centro: navegación escritorio */}
           <nav
             aria-label="Navegación principal"
-            className="hidden md:flex items-center justify-center gap-5 lg:gap-7"
+            className="hidden md:flex items-center justify-center gap-4 lg:gap-6 whitespace-nowrap"
           >
             <button
               type="button"
@@ -207,6 +221,14 @@ export function Header({
               className={navLinkClass(resolvedActiveNav === 'nino')}
             >
               Niño
+            </button>
+            <button
+              type="button"
+              onClick={handleCalzadoClick}
+              aria-current={resolvedActiveNav === 'calzado' ? 'page' : undefined}
+              className={navLinkClass(resolvedActiveNav === 'calzado')}
+            >
+              Calzado
             </button>
             <button
               type="button"
@@ -349,6 +371,17 @@ export function Header({
           >
             <span>Niño</span>
             {resolvedActiveNav === 'nino' && (
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4B584A]" aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={handleCalzadoClick}
+            aria-current={resolvedActiveNav === 'calzado' ? 'page' : undefined}
+            className={mobileLinkClass(resolvedActiveNav === 'calzado')}
+          >
+            <span>Calzado</span>
+            {resolvedActiveNav === 'calzado' && (
               <span className="h-1.5 w-1.5 rounded-full bg-[#4B584A]" aria-hidden="true" />
             )}
           </button>

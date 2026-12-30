@@ -73,6 +73,18 @@ function App() {
     scrollToCatalog();
   };
 
+  const handleSelectCalzado = () => {
+    setActiveInfoPage(null);
+    setOnlyTrending(false);
+    setActiveGenero('');
+    const calzadoCategoria = categorias.find(
+      (categoria) => categoria.slug === 'calzado',
+    );
+    setSelectedCategoriaId(calzadoCategoria?.idCategoria ?? 5);
+    setActiveNav('calzado');
+    scrollToCatalog();
+  };
+
   const handleSelectNovedades = () => {
     setActiveInfoPage(null);
     setSelectedCategoriaId(null);
@@ -95,16 +107,22 @@ function App() {
 
   const handleCloseInfoPage = () => {
     setActiveInfoPage(null);
+    const currentSelected =
+      selectedCategoriaId !== null
+        ? categoriaById.get(selectedCategoriaId)
+        : undefined;
     setActiveNav(
       onlyTrending
         ? 'novedades'
-        : activeGenero === 'Dama'
-          ? 'dama'
-          : activeGenero === 'Caballero'
-            ? 'caballero'
-            : activeGenero === 'Niño'
-              ? 'nino'
-              : 'inicio',
+        : currentSelected?.slug === 'calzado'
+          ? 'calzado'
+          : activeGenero === 'Dama'
+            ? 'dama'
+            : activeGenero === 'Caballero'
+              ? 'caballero'
+              : activeGenero === 'Niño'
+                ? 'nino'
+                : 'inicio',
     );
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -128,6 +146,9 @@ function App() {
     } else if (selected?.slug === 'nino') {
       setActiveGenero('Niño');
       setActiveNav('nino');
+    } else if (selected?.slug === 'calzado') {
+      setActiveGenero('');
+      setActiveNav('calzado');
     } else {
       setActiveGenero('');
       setActiveNav('inicio');
@@ -168,8 +189,11 @@ function App() {
 
     if (selectedCategoria?.slug === 'caballero' || activeGenero === 'Caballero') {
       return activeProductos.filter((producto) => {
-        const genero = categoriaById.get(producto.idCategoria)?.genero;
-        return genero === 'Caballero' || genero === 'Unisex';
+        const categoria = categoriaById.get(producto.idCategoria);
+        if (!categoria || categoria.slug === 'calzado') {
+          return false;
+        }
+        return categoria.genero === 'Caballero' || categoria.genero === 'Unisex';
       });
     }
 
@@ -216,6 +240,7 @@ function App() {
         activeGenero={activeGenero}
         activeNav={activeNav}
         onSelectInicio={handleSelectInicio}
+        onSelectCalzado={handleSelectCalzado}
         onSelectNovedades={handleSelectNovedades}
         onSelectContacto={handleSelectContacto}
       />
@@ -261,6 +286,7 @@ function App() {
       <Footer
         onSelectInicio={handleSelectInicio}
         onSelectGenero={handleSelectGenero}
+        onSelectCalzado={handleSelectCalzado}
         onSelectNovedades={handleSelectNovedades}
         onOpenInfoPage={handleOpenInfoPage}
       />
