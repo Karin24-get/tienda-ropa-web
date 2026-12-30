@@ -19,6 +19,14 @@ export const categorias: Categoria[] = [
     nombre: 'Caballero',
     slug: 'caballero',
     genero: 'Caballero',
+    imagenUrl: '/productos/polo-coral-etiqueta.jpeg',
+    activa: true,
+  },
+  {
+    idCategoria: 7,
+    nombre: 'Niño',
+    slug: 'nino',
+    genero: 'Niño',
     imagenUrl: '/productos/camisa-cuadros-manga-larga.jpeg',
     activa: true,
   },
@@ -73,7 +81,7 @@ export const banners: Banner[] = [
     titulo: `${BRAND_NAME} Caballero — Esenciales Urbanos`,
     subtitulo:
       'Camisetas, polos, denim Levi’s y gorras originales disponibles para pedido directo por WhatsApp en Ecuador.',
-    imagenUrl: '/productos/camisa-cuadros-manga-larga.jpeg',
+    imagenUrl: '/productos/polo-coral-etiqueta.jpeg',
     textoBoton: 'Descubrir Caballero',
     enlace: '/catalogo/caballero',
     orden: 2,
@@ -924,12 +932,15 @@ export const productos: Producto[] = [
       },
     ],
   },
+  // =========================================================================
+  // NIÑO (idCategoria: 7)
+  // =========================================================================
   {
     idProducto: 11,
-    idCategoria: 2,
+    idCategoria: 7,
     nombre: 'Camisa Manga Larga a Cuadros Tommy Hilfiger',
     descripcion:
-      'Camisa Tommy Hilfiger de manga larga a cuadros en algodón suave con cuello clásico. Talla disponible: L niño.',
+      'Camisa Tommy Hilfiger de manga larga a cuadros para niño en algodón suave con cuello clásico. Talla disponible: L (niño).',
     precioVenta: 45,
     enTendencia: false,
     estado: 'Activo',
@@ -993,10 +1004,10 @@ export const productos: Producto[] = [
   },
   {
     idProducto: 12,
-    idCategoria: 2,
+    idCategoria: 7,
     nombre: 'Suéter Rojo Óxido Medio Cierre Calvin Klein',
     descripcion:
-      'Suéter Calvin Klein en rojo óxido con cuello alto y medio cierre frontal de punto suave. Talla disponible: M niño.',
+      'Suéter Calvin Klein para niño en rojo óxido con cuello alto y medio cierre frontal de punto suave. Talla disponible: M (niño).',
     precioVenta: 45,
     enTendencia: false,
     estado: 'Activo',

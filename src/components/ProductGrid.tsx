@@ -47,7 +47,7 @@ export function ProductGrid({
     <section
       id="novedades"
       aria-labelledby="catalogo-heading"
-      className="w-full bg-[#FAF8F5]"
+      className="w-full bg-[#FAF8F5] scroll-mt-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         {/* Encabezado de la grilla */}

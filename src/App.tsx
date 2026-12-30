@@ -3,6 +3,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { EditorialCategories } from './components/EditorialCategories';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import type { NavSection } from './components/Header';
 import { Hero } from './components/Hero';
 import { InfoPages } from './components/InfoPages';
 import type { InfoPageKey } from './components/InfoPages';
@@ -13,7 +14,9 @@ import type { Producto } from './types/catalog';
 
 function App() {
   const [selectedCategoriaId, setSelectedCategoriaId] = useState<number | null>(null);
-  const [activeGenero, setActiveGenero] = useState<'Dama' | 'Caballero' | ''>('');
+  const [activeGenero, setActiveGenero] = useState<'Dama' | 'Caballero' | 'Niño' | ''>('');
+  const [onlyTrending, setOnlyTrending] = useState(false);
+  const [activeNav, setActiveNav] = useState<NavSection>('inicio');
   const [selectedProduct, setSelectedProduct] = useState<Producto | null>(null);
   const [activeInfoPage, setActiveInfoPage] = useState<InfoPageKey | null>(null);
 
@@ -22,51 +25,112 @@ function App() {
     [],
   );
 
-  const scrollToCatalog = () => {
+  const scrollToSection = (sectionId: string) => {
     window.requestAnimationFrame(() => {
-      const target = document.getElementById('novedades');
-      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.requestAnimationFrame(() => {
+        const target = document.getElementById(sectionId);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
   };
 
-  const handleSelectGenero = (genero: 'Dama' | 'Caballero' | '') => {
+  const scrollToCatalog = () => scrollToSection('novedades');
+
+  const handleSelectInicio = () => {
     setActiveInfoPage(null);
+    setSelectedCategoriaId(null);
+    setActiveGenero('');
+    setOnlyTrending(false);
+    setActiveNav('inicio');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectGenero = (genero: 'Dama' | 'Caballero' | 'Niño' | '') => {
+    setActiveInfoPage(null);
+    setOnlyTrending(false);
     setActiveGenero(genero);
+
     if (genero === '') {
       setSelectedCategoriaId(null);
+      setActiveNav('inicio');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
+    const targetSlug =
+      genero === 'Niño' ? 'nino' : genero.toLowerCase();
     const matchingCategoria = categorias.find(
-      (categoria) => categoria.slug === genero.toLowerCase(),
+      (categoria) => categoria.slug === targetSlug,
     );
     setSelectedCategoriaId(matchingCategoria?.idCategoria ?? null);
+    setActiveNav(
+      genero === 'Dama'
+        ? 'dama'
+        : genero === 'Caballero'
+          ? 'caballero'
+          : 'nino',
+    );
+    scrollToCatalog();
+  };
+
+  const handleSelectNovedades = () => {
+    setActiveInfoPage(null);
+    setSelectedCategoriaId(null);
+    setActiveGenero('');
+    setOnlyTrending(true);
+    setActiveNav('novedades');
+    scrollToCatalog();
+  };
+
+  const handleSelectContacto = () => {
+    setActiveNav('contacto');
+    scrollToSection('contacto');
   };
 
   const handleOpenInfoPage = (page: InfoPageKey) => {
     setActiveInfoPage(page);
+    setActiveNav('contacto');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleCloseInfoPage = () => {
     setActiveInfoPage(null);
+    setActiveNav(
+      onlyTrending
+        ? 'novedades'
+        : activeGenero === 'Dama'
+          ? 'dama'
+          : activeGenero === 'Caballero'
+            ? 'caballero'
+            : activeGenero === 'Niño'
+              ? 'nino'
+              : 'inicio',
+    );
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectCategoria = (idCategoria: number | null) => {
+    setOnlyTrending(false);
     setSelectedCategoriaId(idCategoria);
     if (idCategoria === null) {
       setActiveGenero('');
+      setActiveNav('inicio');
       return;
     }
 
     const selected = categoriaById.get(idCategoria);
     if (selected?.slug === 'dama') {
       setActiveGenero('Dama');
+      setActiveNav('dama');
     } else if (selected?.slug === 'caballero') {
       setActiveGenero('Caballero');
+      setActiveNav('caballero');
+    } else if (selected?.slug === 'nino') {
+      setActiveGenero('Niño');
+      setActiveNav('nino');
     } else {
       setActiveGenero('');
+      setActiveNav('inicio');
     }
   };
 
@@ -76,15 +140,18 @@ function App() {
     } else if (enlace.includes('caballero')) {
       handleSelectGenero('Caballero');
     } else {
-      handleSelectGenero('');
+      handleSelectNovedades();
     }
-    scrollToCatalog();
   };
 
   const visibleProductos = useMemo(() => {
     const activeProductos = productos.filter(
       (producto) => producto.estado === 'Activo',
     );
+
+    if (onlyTrending) {
+      return activeProductos.filter((producto) => producto.enTendencia);
+    }
 
     if (selectedCategoriaId === null && activeGenero === '') {
       return activeProductos;
@@ -106,6 +173,12 @@ function App() {
       });
     }
 
+    if (selectedCategoria?.slug === 'nino' || activeGenero === 'Niño') {
+      return activeProductos.filter(
+        (producto) => categoriaById.get(producto.idCategoria)?.genero === 'Niño',
+      );
+    }
+
     if (selectedCategoriaId !== null) {
       return activeProductos.filter(
         (producto) => producto.idCategoria === selectedCategoriaId,
@@ -113,9 +186,12 @@ function App() {
     }
 
     return activeProductos;
-  }, [activeGenero, categoriaById, selectedCategoriaId]);
+  }, [activeGenero, categoriaById, onlyTrending, selectedCategoriaId]);
 
   const activeLabel = useMemo(() => {
+    if (onlyTrending) {
+      return 'Novedades y Tendencia';
+    }
     if (selectedCategoriaId !== null) {
       return categoriaById.get(selectedCategoriaId)?.nombre ?? 'Colección Completa';
     }
@@ -123,9 +199,10 @@ function App() {
       return activeGenero;
     }
     return 'Colección Completa';
-  }, [activeGenero, categoriaById, selectedCategoriaId]);
+  }, [activeGenero, categoriaById, onlyTrending, selectedCategoriaId]);
 
-  const hasActiveFilter = selectedCategoriaId !== null || activeGenero !== '';
+  const hasActiveFilter =
+    onlyTrending || selectedCategoriaId !== null || activeGenero !== '';
 
   const selectedProductCategory =
     selectedProduct !== null
@@ -137,6 +214,10 @@ function App() {
       <Header
         onSelectGenero={handleSelectGenero}
         activeGenero={activeGenero}
+        activeNav={activeNav}
+        onSelectInicio={handleSelectInicio}
+        onSelectNovedades={handleSelectNovedades}
+        onSelectContacto={handleSelectContacto}
       />
 
       <main className="flex-1">
@@ -178,19 +259,9 @@ function App() {
       <CartDrawer />
 
       <Footer
-        onSelectInicio={() => {
-          handleSelectGenero('');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-        onSelectGenero={(genero) => {
-          handleSelectGenero(genero);
-          scrollToCatalog();
-        }}
-        onSelectNovedades={() => {
-          setActiveInfoPage(null);
-          handleSelectCategoria(null);
-          scrollToCatalog();
-        }}
+        onSelectInicio={handleSelectInicio}
+        onSelectGenero={handleSelectGenero}
+        onSelectNovedades={handleSelectNovedades}
         onOpenInfoPage={handleOpenInfoPage}
       />
     </div>

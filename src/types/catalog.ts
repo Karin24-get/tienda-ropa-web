@@ -1,4 +1,4 @@
-export type Genero = 'Dama' | 'Caballero' | 'Unisex';
+export type Genero = 'Dama' | 'Caballero' | 'Niño' | 'Unisex';
 
 export type EstadoProducto = 'Activo' | 'Oculto' | 'Agotado';
 

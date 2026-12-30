@@ -81,8 +81,8 @@ export function EditorialCategories({
           </div>
         </div>
 
-        {/* Grilla editorial de las 6 categorías */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+        {/* Grilla editorial de categorías */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4 sm:gap-5">
           {activeCategorias.map((categoria) => {
             const isSelected = selectedCategoriaId === categoria.idCategoria;
             return (

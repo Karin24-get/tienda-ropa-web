@@ -2,26 +2,83 @@ import { useState } from 'react';
 import { useCart } from '../context/cartStore';
 import { BRAND_NAME } from '../data/mockCatalog';
 
+export type NavSection =
+  | 'inicio'
+  | 'dama'
+  | 'caballero'
+  | 'nino'
+  | 'novedades'
+  | 'contacto';
+
 export interface HeaderProps {
   cartCount?: number;
-  onSelectGenero: (genero: 'Dama' | 'Caballero' | '') => void;
+  onSelectGenero: (genero: 'Dama' | 'Caballero' | 'Niño' | '') => void;
   activeGenero: string;
+  activeNav?: NavSection;
+  onSelectInicio?: () => void;
+  onSelectNovedades?: () => void;
+  onSelectContacto?: () => void;
 }
 
 export function Header({
   cartCount,
   onSelectGenero,
   activeGenero,
+  activeNav,
+  onSelectInicio,
+  onSelectNovedades,
+  onSelectContacto,
 }: HeaderProps) {
   const { totalItems, openCart } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
 
   const displayedCartCount = cartCount ?? totalItems;
+  const resolvedActiveNav: NavSection =
+    activeNav ??
+    (activeGenero === 'Dama'
+      ? 'dama'
+      : activeGenero === 'Caballero'
+        ? 'caballero'
+        : activeGenero === 'Niño'
+          ? 'nino'
+          : 'inicio');
 
-  const handleSelectGenero = (genero: 'Dama' | 'Caballero' | '') => {
-    onSelectGenero(genero);
+  const handleInicioClick = () => {
     setMobileMenuOpen(false);
+    if (onSelectInicio) {
+      onSelectInicio();
+    } else {
+      onSelectGenero('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleSelectGenero = (genero: 'Dama' | 'Caballero' | 'Niño' | '') => {
+    setMobileMenuOpen(false);
+    onSelectGenero(genero);
+  };
+
+  const handleNovedadesClick = () => {
+    setMobileMenuOpen(false);
+    if (onSelectNovedades) {
+      onSelectNovedades();
+    } else {
+      document
+        .getElementById('novedades')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleContactoClick = () => {
+    setMobileMenuOpen(false);
+    if (onSelectContacto) {
+      onSelectContacto();
+    } else {
+      document
+        .getElementById('contacto')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const navLinkClass = (isActive: boolean) =>
@@ -29,15 +86,15 @@ export function Header({
       'relative py-1 text-xs uppercase tracking-[0.16em] transition-colors duration-200 cursor-pointer',
       isActive
         ? 'text-[#4B584A] font-medium after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-full after:bg-[#4B584A]'
-        : 'text-[#6E6A63] hover:text-[#1F1E1C]',
+        : 'text-[#1F1E1C]/65 hover:text-[#1F1E1C]',
     ].join(' ');
 
   const mobileLinkClass = (isActive: boolean) =>
     [
-      'block w-full py-3 text-left text-xs uppercase tracking-[0.18em] border-b border-[#E6E1D9]/70 transition-colors cursor-pointer',
+      'flex w-full items-center justify-between py-3 text-left text-xs uppercase tracking-[0.18em] border-b border-[#1F1E1C]/12 last:border-b-0 transition-colors cursor-pointer',
       isActive
         ? 'text-[#4B584A] font-medium'
-        : 'text-[#6E6A63] hover:text-[#1F1E1C]',
+        : 'text-[#1F1E1C]/70 hover:text-[#1F1E1C]',
     ].join(' ');
 
   return (
@@ -95,7 +152,7 @@ export function Header({
 
             <button
               type="button"
-              onClick={() => handleSelectGenero('')}
+              onClick={handleInicioClick}
               className="group flex items-center text-left cursor-pointer focus:outline-none"
               aria-label={`Ir al inicio de ${BRAND_NAME}`}
             >
@@ -117,43 +174,56 @@ export function Header({
           {/* Centro: navegación escritorio */}
           <nav
             aria-label="Navegación principal"
-            className="hidden md:flex items-center justify-center gap-7 lg:gap-9"
+            className="hidden md:flex items-center justify-center gap-5 lg:gap-7"
           >
             <button
               type="button"
-              onClick={() => handleSelectGenero('')}
-              className={navLinkClass(activeGenero === '')}
+              onClick={handleInicioClick}
+              aria-current={resolvedActiveNav === 'inicio' ? 'page' : undefined}
+              className={navLinkClass(resolvedActiveNav === 'inicio')}
             >
               Inicio
             </button>
             <button
               type="button"
               onClick={() => handleSelectGenero('Dama')}
-              className={navLinkClass(activeGenero === 'Dama')}
+              aria-current={resolvedActiveNav === 'dama' ? 'page' : undefined}
+              className={navLinkClass(resolvedActiveNav === 'dama')}
             >
               Dama
             </button>
             <button
               type="button"
               onClick={() => handleSelectGenero('Caballero')}
-              className={navLinkClass(activeGenero === 'Caballero')}
+              aria-current={resolvedActiveNav === 'caballero' ? 'page' : undefined}
+              className={navLinkClass(resolvedActiveNav === 'caballero')}
             >
               Caballero
             </button>
-            <a
-              href="#novedades"
-              onClick={() => setMobileMenuOpen(false)}
-              className={navLinkClass(false)}
+            <button
+              type="button"
+              onClick={() => handleSelectGenero('Niño')}
+              aria-current={resolvedActiveNav === 'nino' ? 'page' : undefined}
+              className={navLinkClass(resolvedActiveNav === 'nino')}
+            >
+              Niño
+            </button>
+            <button
+              type="button"
+              onClick={handleNovedadesClick}
+              aria-current={resolvedActiveNav === 'novedades' ? 'page' : undefined}
+              className={navLinkClass(resolvedActiveNav === 'novedades')}
             >
               Novedades
-            </a>
-            <a
-              href="#contacto"
-              onClick={() => setMobileMenuOpen(false)}
-              className={navLinkClass(false)}
+            </button>
+            <button
+              type="button"
+              onClick={handleContactoClick}
+              aria-current={resolvedActiveNav === 'contacto' ? 'page' : undefined}
+              className={navLinkClass(resolvedActiveNav === 'contacto')}
             >
               Contacto
-            </a>
+            </button>
           </nav>
 
           {/* Derecha: acciones (búsqueda, favoritos, carrito) */}
@@ -236,43 +306,74 @@ export function Header({
       {mobileMenuOpen && (
         <nav
           aria-label="Navegación móvil"
-          className="md:hidden border-t border-[#E6E1D9] bg-[#FFFFFF] px-6 py-2"
+          className="md:hidden border-t border-[#1F1E1C]/12 bg-[#FAF8F5] px-6 py-2"
         >
           <button
             type="button"
-            onClick={() => handleSelectGenero('')}
-            className={mobileLinkClass(activeGenero === '')}
+            onClick={handleInicioClick}
+            aria-current={resolvedActiveNav === 'inicio' ? 'page' : undefined}
+            className={mobileLinkClass(resolvedActiveNav === 'inicio')}
           >
-            Inicio
+            <span>Inicio</span>
+            {resolvedActiveNav === 'inicio' && (
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4B584A]" aria-hidden="true" />
+            )}
           </button>
           <button
             type="button"
             onClick={() => handleSelectGenero('Dama')}
-            className={mobileLinkClass(activeGenero === 'Dama')}
+            aria-current={resolvedActiveNav === 'dama' ? 'page' : undefined}
+            className={mobileLinkClass(resolvedActiveNav === 'dama')}
           >
-            Dama
+            <span>Dama</span>
+            {resolvedActiveNav === 'dama' && (
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4B584A]" aria-hidden="true" />
+            )}
           </button>
           <button
             type="button"
             onClick={() => handleSelectGenero('Caballero')}
-            className={mobileLinkClass(activeGenero === 'Caballero')}
+            aria-current={resolvedActiveNav === 'caballero' ? 'page' : undefined}
+            className={mobileLinkClass(resolvedActiveNav === 'caballero')}
           >
-            Caballero
+            <span>Caballero</span>
+            {resolvedActiveNav === 'caballero' && (
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4B584A]" aria-hidden="true" />
+            )}
           </button>
-          <a
-            href="#novedades"
-            onClick={() => setMobileMenuOpen(false)}
-            className={mobileLinkClass(false)}
+          <button
+            type="button"
+            onClick={() => handleSelectGenero('Niño')}
+            aria-current={resolvedActiveNav === 'nino' ? 'page' : undefined}
+            className={mobileLinkClass(resolvedActiveNav === 'nino')}
           >
-            Novedades
-          </a>
-          <a
-            href="#contacto"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block w-full py-3 text-left text-xs uppercase tracking-[0.18em] text-[#6E6A63] hover:text-[#1F1E1C] transition-colors"
+            <span>Niño</span>
+            {resolvedActiveNav === 'nino' && (
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4B584A]" aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={handleNovedadesClick}
+            aria-current={resolvedActiveNav === 'novedades' ? 'page' : undefined}
+            className={mobileLinkClass(resolvedActiveNav === 'novedades')}
           >
-            Contacto
-          </a>
+            <span>Novedades</span>
+            {resolvedActiveNav === 'novedades' && (
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4B584A]" aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={handleContactoClick}
+            aria-current={resolvedActiveNav === 'contacto' ? 'page' : undefined}
+            className={mobileLinkClass(resolvedActiveNav === 'contacto')}
+          >
+            <span>Contacto</span>
+            {resolvedActiveNav === 'contacto' && (
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4B584A]" aria-hidden="true" />
+            )}
+          </button>
         </nav>
       )}
     </header>

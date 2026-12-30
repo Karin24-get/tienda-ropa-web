@@ -14,7 +14,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export interface FooterProps {
   onSelectInicio: () => void;
-  onSelectGenero: (genero: 'Dama' | 'Caballero' | '') => void;
+  onSelectGenero: (genero: 'Dama' | 'Caballero' | 'Niño' | '') => void;
   onSelectNovedades: () => void;
   onOpenInfoPage: (page: InfoPageKey) => void;
 }
@@ -32,7 +32,7 @@ export function Footer({
   return (
     <footer
       id="contacto"
-      className="w-full bg-[#FAF8F5] text-[#1F1E1C] border-t border-[#1F1E1C]/15"
+      className="w-full bg-[#FAF8F5] text-[#1F1E1C] border-t border-[#1F1E1C]/15 scroll-mt-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         {/* Grilla editorial de 4 columnas en escritorio */}
@@ -98,6 +98,15 @@ export function Footer({
                   className="hover:text-[#4B584A] transition-colors cursor-pointer"
                 >
                   Caballero
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onSelectGenero('Niño')}
+                  className="hover:text-[#4B584A] transition-colors cursor-pointer"
+                >
+                  Niño
                 </button>
               </li>
               <li>
