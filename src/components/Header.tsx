@@ -8,6 +8,7 @@ export type NavSection =
   | 'caballero'
   | 'nino'
   | 'calzado'
+  | 'accesorios'
   | 'novedades'
   | 'contacto';
 
@@ -18,6 +19,7 @@ export interface HeaderProps {
   activeNav?: NavSection;
   onSelectInicio?: () => void;
   onSelectCalzado?: () => void;
+  onSelectAccesorios?: () => void;
   onSelectNovedades?: () => void;
   onSelectContacto?: () => void;
 }
@@ -29,6 +31,7 @@ export function Header({
   activeNav,
   onSelectInicio,
   onSelectCalzado,
+  onSelectAccesorios,
   onSelectNovedades,
   onSelectContacto,
 }: HeaderProps) {
@@ -66,6 +69,17 @@ export function Header({
     setMobileMenuOpen(false);
     if (onSelectCalzado) {
       onSelectCalzado();
+    } else {
+      document
+        .getElementById('novedades')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleAccesoriosClick = () => {
+    setMobileMenuOpen(false);
+    if (onSelectAccesorios) {
+      onSelectAccesorios();
     } else {
       document
         .getElementById('novedades')
@@ -124,13 +138,13 @@ export function Header({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 sm:h-20 items-center justify-between gap-4">
           {/* Izquierda: botón menú móvil + marca */}
-          <div className="flex items-center gap-3 md:flex-1">
+          <div className="flex items-center gap-3 lg:flex-1">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-              className="inline-flex md:hidden items-center justify-center p-2 -ml-2 text-[#1F1E1C] hover:text-[#4B584A] transition-colors cursor-pointer"
+              className="inline-flex lg:hidden items-center justify-center p-2 -ml-2 text-[#1F1E1C] hover:text-[#4B584A] transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <svg
@@ -188,7 +202,7 @@ export function Header({
           {/* Centro: navegación escritorio */}
           <nav
             aria-label="Navegación principal"
-            className="hidden md:flex items-center justify-center gap-4 lg:gap-6 whitespace-nowrap"
+            className="hidden lg:flex items-center justify-center gap-4 xl:gap-6 whitespace-nowrap"
           >
             <button
               type="button"
@@ -232,6 +246,14 @@ export function Header({
             </button>
             <button
               type="button"
+              onClick={handleAccesoriosClick}
+              aria-current={resolvedActiveNav === 'accesorios' ? 'page' : undefined}
+              className={navLinkClass(resolvedActiveNav === 'accesorios')}
+            >
+              Accesorios
+            </button>
+            <button
+              type="button"
               onClick={handleNovedadesClick}
               aria-current={resolvedActiveNav === 'novedades' ? 'page' : undefined}
               className={navLinkClass(resolvedActiveNav === 'novedades')}
@@ -249,7 +271,7 @@ export function Header({
           </nav>
 
           {/* Derecha: acciones (búsqueda, favoritos, carrito) */}
-          <div className="flex items-center justify-end gap-1 sm:gap-2 md:flex-1">
+          <div className="flex items-center justify-end gap-1 sm:gap-2 lg:flex-1">
             <button
               type="button"
               aria-label="Buscar prendas"
@@ -328,7 +350,7 @@ export function Header({
       {mobileMenuOpen && (
         <nav
           aria-label="Navegación móvil"
-          className="md:hidden border-t border-[#1F1E1C]/12 bg-[#FAF8F5] px-6 py-2"
+          className="lg:hidden border-t border-[#1F1E1C]/12 bg-[#FAF8F5] px-6 py-2"
         >
           <button
             type="button"
@@ -382,6 +404,17 @@ export function Header({
           >
             <span>Calzado</span>
             {resolvedActiveNav === 'calzado' && (
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4B584A]" aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={handleAccesoriosClick}
+            aria-current={resolvedActiveNav === 'accesorios' ? 'page' : undefined}
+            className={mobileLinkClass(resolvedActiveNav === 'accesorios')}
+          >
+            <span>Accesorios</span>
+            {resolvedActiveNav === 'accesorios' && (
               <span className="h-1.5 w-1.5 rounded-full bg-[#4B584A]" aria-hidden="true" />
             )}
           </button>

@@ -16,6 +16,7 @@ export interface FooterProps {
   onSelectInicio: () => void;
   onSelectGenero: (genero: 'Dama' | 'Caballero' | 'Niño' | '') => void;
   onSelectCalzado?: () => void;
+  onSelectAccesorios?: () => void;
   onSelectNovedades: () => void;
   onOpenInfoPage: (page: InfoPageKey) => void;
 }
@@ -24,6 +25,7 @@ export function Footer({
   onSelectInicio,
   onSelectGenero,
   onSelectCalzado,
+  onSelectAccesorios,
   onSelectNovedades,
   onOpenInfoPage,
 }: FooterProps) {
@@ -119,6 +121,17 @@ export function Footer({
                     className="hover:text-[#4B584A] transition-colors cursor-pointer"
                   >
                     Calzado
+                  </button>
+                </li>
+              )}
+              {onSelectAccesorios && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={onSelectAccesorios}
+                    className="hover:text-[#4B584A] transition-colors cursor-pointer"
+                  >
+                    Accesorios
                   </button>
                 </li>
               )}

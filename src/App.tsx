@@ -85,6 +85,18 @@ function App() {
     scrollToCatalog();
   };
 
+  const handleSelectAccesorios = () => {
+    setActiveInfoPage(null);
+    setOnlyTrending(false);
+    setActiveGenero('');
+    const accesoriosCategoria = categorias.find(
+      (categoria) => categoria.slug === 'accesorios',
+    );
+    setSelectedCategoriaId(accesoriosCategoria?.idCategoria ?? 6);
+    setActiveNav('accesorios');
+    scrollToCatalog();
+  };
+
   const handleSelectNovedades = () => {
     setActiveInfoPage(null);
     setSelectedCategoriaId(null);
@@ -116,13 +128,15 @@ function App() {
         ? 'novedades'
         : currentSelected?.slug === 'calzado'
           ? 'calzado'
-          : activeGenero === 'Dama'
-            ? 'dama'
-            : activeGenero === 'Caballero'
-              ? 'caballero'
-              : activeGenero === 'Niño'
-                ? 'nino'
-                : 'inicio',
+          : currentSelected?.slug === 'accesorios'
+            ? 'accesorios'
+            : activeGenero === 'Dama'
+              ? 'dama'
+              : activeGenero === 'Caballero'
+                ? 'caballero'
+                : activeGenero === 'Niño'
+                  ? 'nino'
+                  : 'inicio',
     );
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -149,6 +163,9 @@ function App() {
     } else if (selected?.slug === 'calzado') {
       setActiveGenero('');
       setActiveNav('calzado');
+    } else if (selected?.slug === 'accesorios') {
+      setActiveGenero('');
+      setActiveNav('accesorios');
     } else {
       setActiveGenero('');
       setActiveNav('inicio');
@@ -190,7 +207,11 @@ function App() {
     if (selectedCategoria?.slug === 'caballero' || activeGenero === 'Caballero') {
       return activeProductos.filter((producto) => {
         const categoria = categoriaById.get(producto.idCategoria);
-        if (!categoria || categoria.slug === 'calzado') {
+        if (
+          !categoria ||
+          categoria.slug === 'calzado' ||
+          categoria.slug === 'accesorios'
+        ) {
           return false;
         }
         return categoria.genero === 'Caballero' || categoria.genero === 'Unisex';
@@ -241,6 +262,7 @@ function App() {
         activeNav={activeNav}
         onSelectInicio={handleSelectInicio}
         onSelectCalzado={handleSelectCalzado}
+        onSelectAccesorios={handleSelectAccesorios}
         onSelectNovedades={handleSelectNovedades}
         onSelectContacto={handleSelectContacto}
       />
@@ -287,6 +309,7 @@ function App() {
         onSelectInicio={handleSelectInicio}
         onSelectGenero={handleSelectGenero}
         onSelectCalzado={handleSelectCalzado}
+        onSelectAccesorios={handleSelectAccesorios}
         onSelectNovedades={handleSelectNovedades}
         onOpenInfoPage={handleOpenInfoPage}
       />
